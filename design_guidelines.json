@@ -1,0 +1,161 @@
+{
+  "theme": {
+    "mode": "dark",
+    "archetype": "5 (Luxury) mixed with 4 (Swiss & High-Contrast)",
+    "description": "A production-grade, premium mission-control operating system. Dark luxury default with subtle copper/amber accents, tight typography, and quiet density. Avoid generic SaaS visuals; prioritize technical precision.",
+    "colors": {
+      "light_mode": {
+        "background": "#f4f4f5",
+        "surface": "#ffffff",
+        "surface_hover": "#f4f4f5",
+        "border": "#e4e4e7",
+        "primary": "#b45309",
+        "primary_hover": "#92400e",
+        "text_main": "#09090b",
+        "text_muted": "#71717a",
+        "status_success": "#059669",
+        "status_warning": "#d97706",
+        "status_error": "#dc2626",
+        "status_idle": "#3b82f6"
+      },
+      "dark_mode": {
+        "background": "#09090b",
+        "surface": "#18181b",
+        "surface_elevated": "#27272a",
+        "surface_hover": "#27272a",
+        "border": "#27272a",
+        "border_glow": "rgba(217, 119, 6, 0.2)",
+        "primary": "#d97706",
+        "primary_hover": "#b45309",
+        "text_main": "#fafafa",
+        "text_muted": "#a1a1aa",
+        "status_success": "#10b981",
+        "status_warning": "#f59e0b",
+        "status_error": "#ef4444",
+        "status_idle": "#3b82f6"
+      }
+    },
+    "typography": {
+      "headings": {
+        "family": "Cabinet Grotesk",
+        "weights": ["400", "700", "900"],
+        "tracking": "tracking-tight"
+      },
+      "body": {
+        "family": "Outfit",
+        "weights": ["300", "400", "500"]
+      },
+      "mono": {
+        "family": "JetBrains Mono",
+        "weights": ["400", "500"],
+        "usage": "Data metrics, agent logs, status badges, technical readouts"
+      },
+      "hierarchy": {
+        "h1": "text-4xl md:text-5xl font-bold tracking-tighter",
+        "h2": "text-2xl md:text-3xl font-bold tracking-tight",
+        "h3": "text-lg md:text-xl font-medium",
+        "body": "text-sm md:text-base text-zinc-400",
+        "overline": "text-xs font-mono uppercase tracking-[0.2em] text-zinc-500",
+        "metric": "text-3xl font-mono font-medium text-zinc-100"
+      }
+    },
+    "spacing_and_layout": {
+      "philosophy": "Quiet Density. Packed but structured using 1px borders and grid alignments. Optical alignment is key.",
+      "app_shell": {
+        "left_nav": "w-16 md:w-20 border-r border-zinc-800 bg-zinc-950 flex flex-col items-center py-6 gap-6 fixed h-screen z-40",
+        "top_command_strip": "h-14 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md flex items-center px-6 sticky top-0 z-30 ml-16 md:ml-20",
+        "right_contextual_panel": "fixed right-0 top-0 h-screen w-80 md:w-96 border-l border-zinc-800 bg-zinc-900/95 backdrop-blur-xl transform transition-transform z-50 overflow-y-auto",
+        "main_content": "ml-16 md:ml-20 mt-14 p-6 md:p-8 min-h-screen bg-zinc-950"
+      },
+      "grid_system": "grid-cols-1 md:grid-cols-4 lg:grid-cols-12 gap-4 or gap-6 for control room density.",
+      "radius": "rounded-none or max rounded-sm (2px) to maintain technical mission-control precision."
+    },
+    "components": {
+      "cards": "bg-zinc-900 border border-zinc-800 p-4 md:p-6 rounded-sm shadow-none hover:-translate-y-0.5 transition-transform duration-200. No generic SaaS soft shadows.",
+      "metric_tiles": "Col-span-2 or 3. High contrast mono font for values. Subtle bottom border highlight in primary color for active metrics.",
+      "agent_cards": "Include agent role overline, status dot (animated pulse), utilization progress bar (flat, no gradient), and mono-font tools list.",
+      "state_badges": "Flat background (e.g. bg-zinc-800), 1px solid border matching status color (border-emerald-500/50), text in mono font.",
+      "data_tables": "Dense rows, border-b border-zinc-800 only. Hover state bg-zinc-800/50. Text size text-sm.",
+      "timelines": "Left bordered (border-l border-zinc-800) with absolute positioned node dots. Mono timestamps.",
+      "buttons": "Flat, sharp edges. Primary: bg-amber-600 hover:bg-amber-700 text-white. Secondary: bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700.",
+      "3d_agent_core": "Use React Three Fiber with Drei. Render a network of nodes/spheres connected by lines representing agent states. Transparent background to blend into the hero section."
+    },
+    "motion": {
+      "philosophy": "Functional only. No bouncy effects.",
+      "transitions": "opacity 0.2s ease, transform 0.2s ease.",
+      "reveals": "Staggered fade-up (translate-y-2 -> 0) for lists and grids.",
+      "loading": "Technical skeleton (flickering mono text or solid zinc-800 blocks, no generic spinners)."
+    }
+  },
+  "screens": {
+    "command_center": {
+      "layout": "12-column bento grid. Top 4 cols: Priority Queue / Inbox. Middle 8 cols: 3D Agent Core Viz (Hero). Bottom 12 cols split: Live Agent Status Rail (horizontal) and Active Missions.",
+      "features": ["3D Agent Core (R3F network graph)", "Live Status Rail (Marquee or flex list of agent states)"]
+    },
+    "agents_registry": {
+      "layout": "Grid of agent cards (4 cols). Clicking opens Right Contextual Panel for Agent Detail.",
+      "features": ["Role categorization", "Trust level indicators", "Performance metric sparklines"]
+    },
+    "missions_tasks": {
+      "layout": "Split view: Left list of missions, Right detail view showing decomposition tree (hierarchical collapsible list) and delegation chains."
+    },
+    "workflows": {
+      "layout": "Full-bleed canvas area using React Flow (node-based viewer). Top strip for execution controls.",
+      "features": ["Custom nodes with zinc-900 bg", "Trigger/Condition/Handoff indicators"]
+    },
+    "knowledge_hub": {
+      "layout": "Masonry or 3-column grid of document cards and context bundles. Left sidebar for filtering.",
+      "features": ["Retention control badges", "Document type icons (Phosphor)"]
+    },
+    "execution_view": {
+      "layout": "Terminal-style timeline layout. 80% width max for readability.",
+      "features": ["Real-time run logs", "Exception highlighting in red", "Human intervention CTA buttons injected into log stream"]
+    },
+    "analytics": {
+      "layout": "Control Room Grid (Dense). Top row: Summary widgets. Middle: Recharts line/bar graphs for utilization.",
+      "features": ["Delegated work ratio pie chart", "Approval bottleneck heat map"]
+    },
+    "settings_compliance": {
+      "layout": "Vertical tabs on left, forms on right. Max width container.",
+      "features": ["Security toggles", "Data retention sliders"]
+    },
+    "approval_inbox": {
+      "layout": "Feed/List format inside right contextual panel or overlay.",
+      "features": ["Quick Approve/Reject actions", "Context summary snippet"]
+    }
+  },
+  "media": {
+    "images": {
+      "3d_core_background": {
+        "url": "https://images.pexels.com/photos/30766684/pexels-photo-30766684.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "3D abstract geometric structure with gold lines and black polygons on a dark background. Use as fallback or overlay behind the interactive R3F core.",
+        "usage": "Command Center Hero Section"
+      },
+      "agent_avatars": [
+        {
+          "url": "https://images.unsplash.com/photo-1566753323558-f4e0952af115?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1Mjh8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBkZXZlbG9wZXIlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc4MTgyMTYzNHww&ixlib=rb-4.1.0&q=85",
+          "role": "Planner Agent"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1590086782792-42dd2350140d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1Mjh8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBkZXZlbG9wZXIlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc4MTgyMTYzNHww&ixlib=rb-4.1.0&q=85",
+          "role": "Research Agent"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1Mjh8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBkZXZlbG9wZXIlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc4MTgyMTYzNHww&ixlib=rb-4.1.0&q=85",
+          "role": "Execution Agent"
+        }
+      ]
+    },
+    "icons_library": "@phosphor-icons/react (Duotone or Regular weight for sharp technical look)"
+  },
+  "testing": {
+    "attributes": "All interactive elements MUST include data-testid. Format: kebab-case role-based (e.g., data-testid='command-center-delegate-button')"
+  },
+  "instructions_to_main_agent": [
+    "Install required fonts from Google Fonts: 'Outfit', 'JetBrains Mono'. Note: 'Cabinet Grotesk' might need to be sourced from Fontshare or replaced by 'Space Grotesk' IF unavailable, but try to use a premium alternative like 'Syne' or 'Outfit Black' if Cabinet is impossible.",
+    "Install libraries: @phosphor-icons/react, framer-motion, react-flow-renderer (or @xyflow/react) for workflows, three and @react-three/fiber and @react-three/drei for the 3D Agent Core.",
+    "Implement the 3-zone layout structure exactly as defined: fixed left nav, sticky top command strip, and right sliding panel.",
+    "Do NOT use Shadcn's default soft shadow cards. Override them to have flat backgrounds (zinc-900), 1px solid borders (zinc-800), and sharp corners (rounded-sm/2px).",
+    "Ensure all data grids and logs use JetBrains Mono for exact vertical alignment of numbers and states."
+  ]
+}
