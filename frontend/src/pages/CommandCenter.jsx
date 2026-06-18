@@ -9,7 +9,7 @@ import AgentCore3D from "@/components/AgentCore3D";
 import { Panel, Overline, MetricTile, SectionTitle, StateBadge, ProgressBar, fadeUp } from "@/components/primitives";
 import { statusOf, timeAgo, dueIn, PRIORITY } from "@/lib/constants";
 import {
-  Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger,
+  Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger,
 } from "@/components/ui/dialog";
 
 function DelegateDialog({ agents }) {
@@ -18,17 +18,21 @@ function DelegateDialog({ agents }) {
   const [constraints, setConstraints] = useState("");
   const [busy, setBusy] = useState(false);
   const [plan, setPlan] = useState(null);
+  const [err, setErr] = useState("");
 
   const run = async () => {
     if (!goal.trim()) return;
     setBusy(true);
     setPlan(null);
+    setErr("");
     try {
       const { data } = await api.post("/planner/decompose", { goal, constraints });
       setPlan(data);
       toast.success("Atlas decomposed your goal", { description: `${data.missions?.length || 0} mission(s) generated` });
     } catch (e) {
-      toast.error("Planner unavailable", { description: e.response?.data?.detail || "Try again" });
+      const msg = e.response?.data?.detail || "Planner is temporarily unavailable. Try again shortly.";
+      setErr(typeof msg === "string" ? msg : "Planner is temporarily unavailable.");
+      toast.error("Planner unavailable", { description: typeof msg === "string" ? msg : "Try again" });
     } finally {
       setBusy(false);
     }
@@ -51,6 +55,9 @@ function DelegateDialog({ agents }) {
             <Sparkles className="w-4 h-4 text-amber-500" />
             Delegate to Atlas · Planner Agent
           </DialogTitle>
+          <DialogDescription className="text-zinc-500 text-xs">
+            Atlas (Claude Sonnet 4.5) decomposes your goal into structured missions and agent-owned subtasks.
+          </DialogDescription>
         </DialogHeader>
         <div className="space-y-3 mt-2">
           <div>
@@ -82,6 +89,12 @@ function DelegateDialog({ agents }) {
           >
             {busy ? <><Loader2 className="w-4 h-4 animate-spin" /> Atlas is decomposing…</> : <><Cpu className="w-4 h-4" /> Decompose into missions</>}
           </button>
+
+          {err && (
+            <div className="text-xs text-red-400 font-mono bg-red-500/10 border border-red-500/30 rounded-sm px-3 py-2" data-testid="planner-error">
+              {err}
+            </div>
+          )}
 
           {plan?.missions?.map((m, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }}>

@@ -84,8 +84,8 @@ class LoginIn(BaseModel):
 
 
 class PlannerIn(BaseModel):
-    goal: str
-    constraints: Optional[str] = None
+    goal: str = Field(min_length=3, max_length=600)
+    constraints: Optional[str] = Field(default=None, max_length=400)
 
 
 class ApprovalAction(BaseModel):
@@ -127,10 +127,6 @@ async def me(user: dict = Depends(get_current_user)):
 
 
 # ---------------------------------------------------------------- Data routes
-def clean(cursor_list):
-    return cursor_list
-
-
 @api.get("/agents")
 async def list_agents(_: dict = Depends(get_current_user)):
     return await db.agents.find({}, {"_id": 0}).to_list(100)
