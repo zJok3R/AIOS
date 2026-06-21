@@ -422,9 +422,9 @@ async def select_llm(request: Request):
 async def check_selected_llms():
     """Check if the LLM is selected"""
     if len(selected_llms["llms"]) > 0:
-        return {"status": "success", "message": f"LLM {selected_llms['llms']} selected"}
+        return {"status": "success", "llms": selected_llms["llms"], "message": f"LLM {selected_llms['llms']} selected"}
     else:
-        return {"status": "warning", "message": "No LLM selected"}
+        return {"status": "warning", "llms": [], "message": "No LLM selected"}
     
 @app.get("/get/mcp/server")
 async def get_mcp_server():
@@ -470,9 +470,10 @@ async def get_status():
 
 @app.get("/core/llms/check")
 async def check_llms():
-    """Check if what LLM cores are initialized."""
+    """Check if the LLM cores are initialized."""
     return {
-        active_components["llms"]
+        "status": "active" if active_components["llms"] else "inactive",
+        "initialized": bool(active_components["llms"]),
     }
 
 @app.get("/core/llms/list")
@@ -707,11 +708,15 @@ async def handle_query(request: QueryRequest):
                 
             else:
                 if len(selected_llms["llms"]) > 0:
-                    # Check if selected LLMs contain all required LLMs
+                    # Check if selected LLMs contain all required LLMs.
+                    # Incoming llms use "backend"; selected ones carry both
+                    # "backend" and "provider" — normalize so either matches.
                     for required_llm in query_required_llms:
-                        if not any(required_llm["name"] == sel["name"] and required_llm["provider"] == sel["provider"] 
+                        req_provider = required_llm.get("provider") or required_llm.get("backend")
+                        if not any(required_llm["name"] == sel["name"]
+                                   and req_provider == (sel.get("provider") or sel.get("backend"))
                                 for sel in selected_llms["llms"]):
-                            raise ValueError(f"Required LLM {required_llm['name']} from {required_llm['provider']} is not selected")
+                            raise ValueError(f"Required LLM {required_llm['name']} from {req_provider} is not selected")
                         
             query = LLMQuery(
                 llms=query_required_llms,

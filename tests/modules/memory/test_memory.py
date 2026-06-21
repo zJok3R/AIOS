@@ -3,7 +3,7 @@ from typing import Dict, Any, Optional, List
 
 from cerebrum.memory.apis import (
     create_memory,
-    read_memory,
+    get_memory as read_memory,  # SDK renamed read_memory -> get_memory
     update_memory,
     delete_memory,
     search_memories,
